@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>MAKAAN homes portal</title>
+<meta name="claude:search" content="A luxury property portal for Mohali, Pittsburgh and New Jersey, with a search bar for homes in any city, a map view and links to homes for sale. Visitors filter homes, open furnished 3D floor plans, walk from room to room, change the time of day, compare homes, estimate costs and send a private search brief. Deep rosewood colour, large pool-house pictures and cutaway house models. Similar to a real estate listings site with virtual tours.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Sirin+Stencil&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head><body>
+<a class="skip" href="#main">Skip to homes</a>
+<header id="top"><a class="brand" href="#start">MAKAAN</a><nav aria-label="Main"><a href="#homes">Homes</a><a href="#map">Map</a><a href="#brief">Your brief</a><a href="#checks">How we check</a></nav>
+<div class="hr"><div class="seg" role="group" aria-label="Currency"><button id="cur-USD" data-cur="USD">$</button><button id="cur-INR" data-cur="INR">₹</button></div><button class="ghost" id="saved-btn">Saved <b id="saved-n">0</b></button></div></header>
+<form id="ask-any" role="search"><label for="q">Find a home in any city</label><input id="q" type="search" autocomplete="off" maxlength="300" placeholder="4-bedroom home with a pool in Austin, TX under $3M"><button class="main" id="q-go">Search</button></form>
+<main id="main">
+<section id="found" class="band" hidden></section>
+<div id="listing">
+ <section class="hero" id="start"><img id="h-day" src="img/foxchapel-day.jpg" alt="Fairway House and its pool in daylight, a MAKAAN concept home" width="1200" height="752"><img id="h-dusk" src="img/foxchapel-dusk.jpg" alt="" width="1200" height="752">
+  <div class="hero-t"><h1>Walk through the house before you book the flight</h1><p>Seventeen homes in Mohali, Pittsburgh and New Jersey, or search any city. Each opens as a furnished 3D floor plan you can step inside.</p></div>
+  <label class="dial"><span id="dial-t">4:00 pm</span><input id="dial" type="range" min="0" max="100" value="86" aria-label="Time of day at Fairway House"></label>
+  <a class="hero-c" href="#foxchapel">Fairway House, Fox Chapel. Concept home</a></section>
+ <section id="homes" class="band">
+  <form id="find" aria-label="Search homes">
+   <div class="f"><span class="l">Where</span><div class="seg" id="f-where" role="group" aria-label="Where"><button type="button" data-v="">Both</button><button type="button" data-v="mohali">Mohali</button><button type="button" data-v="pittsburgh">Pittsburgh</button><button type="button" data-v="newjersey">New Jersey</button></div></div>
+   <label class="f"><span class="l">Budget up to</span><select id="f-budget"></select></label>
+   <label class="f"><span class="l">Bedrooms</span><select id="f-beds"><option value="0">Any</option><option value="3">3 or more</option><option value="4">4 or more</option><option value="5">5</option></select></label>
+   <label class="f"><span class="l">Possession by</span><select id="f-ready"><option value="">Any time</option><option value="2026-12">Ready now</option><option value="2027-06">Mid 2027</option><option value="2027-12">End of 2027</option><option value="2028-12">End of 2028</option></select></label>
+   <label class="f"><span class="l">Who it's for</span><select id="f-persona"><option value="">Anyone</option></select></label>
+   <label class="f"><span class="l">Sort</span><select id="f-sort"><option value="fit">Best fit</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option><option value="size">Largest first</option><option value="ready">Soonest possession</option></select></label>
+  </form>
+  <div class="chips" id="f-wants" role="group" aria-label="Must have"></div>
+  <div class="count"><h2 id="count" aria-live="polite"></h2><div class="cr"><button class="link" id="clear" type="button">Clear filters</button><div class="seg vw" role="group" aria-label="View as"><button type="button" id="v-list" aria-pressed="true">List</button><button type="button" id="v-map" aria-pressed="false">Map</button></div></div></div>
+  <div id="map" hidden><label class="chip" style="margin-bottom:14px"><input type="checkbox" id="m-real" checked>Show real homes for sale</label><div class="mw"><div id="maps"></div><aside id="mcard" aria-live="polite"></aside></div><p class="fine">Pins with a price are MAKAAN listings. Dots are homes for sale on Zillow, read on 27 December 2026. Homeland Regalia and Marbella Grand use published coordinates. Other MAKAAN pins mark the sector or suburb, not an address. County outlines: U.S. Census Bureau.</p></div>
+  <div id="grid"></div>
+  <p class="note">Mohali listings are real, RERA-registered projects; their room layouts are MAKAAN illustrations. Pittsburgh and New Jersey listings are sample concept homes with sample prices, set in real suburbs. They are not for sale. Each page links to real homes for sale nearby.</p>
+ </section>
+ <section id="brief" class="band wood"><div class="two"><div><h2>Tell us what you're looking for</h2><p>Matches update as you go. Each score shows its reasons.</p>
+  <form id="bf" novalidate>
+   <fieldset><legend>Who will live there?</legend><div class="persona" id="b-persona"></div></fieldset>
+   <fieldset><legend>Where?</legend><div class="chips"><label class="chip"><input type="checkbox" id="b-mohali" checked>Mohali</label><label class="chip"><input type="checkbox" id="b-pittsburgh" checked>Pittsburgh</label><label class="chip"><input type="checkbox" id="b-newjersey" checked>New Jersey</label></div></fieldset>
+   <div class="row"><label>Budget from<span class="money"><input id="b-min" inputmode="decimal" autocomplete="off"><i id="b-u1"></i></span></label><label>Budget to<span class="money"><input id="b-max" inputmode="decimal" autocomplete="off"><i id="b-u2"></i></span></label></div>
+   <div class="row"><label>Bedrooms, at least<select id="b-beds"><option>3</option><option selected>4</option><option>5</option></select></label><label>Possession needed by<select id="b-ready"><option value="2026-12">Now</option><option value="2027-06">Within 6 months</option><option value="2027-12" selected>Within a year</option><option value="2028-12">Within 2 years</option><option value="2030-12">I can wait longer</option></select></label></div>
+   <fieldset><legend>What must it have?</legend><div class="chips" id="b-wants"></div></fieldset>
+   <label>Anything else we should know<textarea id="b-notes" rows="3" maxlength="1500" placeholder="For example: parents need a ground-floor bedroom, or no west-facing bedrooms"></textarea></label>
+   <div class="row"><label>Name<input id="b-name" autocomplete="name" maxlength="120"></label><label>Email<input id="b-email" type="email" autocomplete="email" maxlength="200"></label></div>
+   <p class="err" id="b-err" role="alert"></p><button class="main" id="b-send">Save my brief</button><p class="fine" id="b-note">Your name, email and brief are visible to you and to the people who run this portal.</p>
+  </form><div id="b-done" hidden></div></div>
+  <aside><h3>Your closest matches</h3><div id="matches" aria-live="polite"></div></aside></div></section>
+ <section id="checks" class="band"><h2>What "checked" means here</h2><div class="cols" id="checks-c">
+  <div><h3>Registration</h3><p>Every Mohali listing shows its Punjab RERA number, dates and recorded status. We read these from a public mirror of the register. Confirm them on <a href="https://rera.punjab.gov.in/">rera.punjab.gov.in</a> before you pay anything.</p></div>
+  <div><h3>Conflicts stay visible</h3><p>Developers and portals often disagree on sizes, dates and prices. We list the disagreement on the home's page and say what to ask for.</p></div>
+  <div><h3>Every fact has an origin</h3><p>Labels separate register entries, published project details, county and state tax records, MAKAAN's own model and sample data.</p></div></div></section>
+</div>
+<div id="home" hidden></div>
+<section id="inbox" class="band" hidden></section>
+</main>
+<footer><a class="brand" href="#start">MAKAAN</a><p>Pictures and 3D models are computer visualisations of MAKAAN floor plans. They do not show any developer's finished building. Nothing here is an offer, or legal, tax or investment advice.</p><p><a href="#inbox">Team inbox</a></p></footer>
+<div id="tray" hidden></div><dialog id="dlg"></dialog>
+<script type="module" src="js/app.js"></script>
+</body></html>
